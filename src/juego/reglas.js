@@ -135,7 +135,7 @@ function stepRules(G,off,fast){if(G.phase!=='play'||G.left!=null)return false;co
   if(t>=G.end){if(G.ph==='noche'||G.ph==='voto'||G.ph==='bruja'||G.ph==='caza')live(G).concat(G.ph==='caza'?G.hunt.slice(0,1):[]).forEach(i=>{const a=G.acts[i];if(a&&a.t!=null&&!a.lock)doLock(G,i);});if(NOW()>=G.end)advance(G);return true;}
   const timed=['amanecer','recuento'].includes(G.ph);
   if(!timed||fast){const min=fast?0:{reparto:1500,noche:9000,bruja:7000,caza:0,dia:12000,voto:3500}[G.ph]||0;
-    let N=need(G);if(el>G.dur*500)N=N.filter(i=>!off(i));
+    let N=need(G);if(el>G.dur*500)N=N.filter(i=>G.players[i].ai||!off(i));
     /* debate: basta con que casi todos los humanos vivos estén listos; sin humanos vivos, un rato de charla */
     if(G.ph==='dia'){const H=live(G).filter(i=>!G.players[i].ai);if(!H.length){if(fast||el>22000){advance(G);return true;}return ch;}const need1=Math.ceil(H.length*2/3);if(fast||(H.length-N.length>=need1&&el>=min)){advance(G);return true;}return ch;}
     if(!N.length&&(el>=min)){advance(G);return true;}}

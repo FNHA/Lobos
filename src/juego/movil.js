@@ -4,8 +4,10 @@ function padInit(){const m=/^#j=([a-z0-9]+)\.([A-Za-z0-9_-]+)/.exec(location.has
   ROOM=relayRoom(false,m[1],m[2],{net:padRender});ROOM.on('state',({data})=>padRecv(data));ROOM.on('kick',()=>{PAD.out=true;ROOM.presence({name:null});padRender();});
   try{const l=localStorage.getItem('lobos-look');PAD.look=l==null?null:+l;}catch(e){}if(PAD.name)ROOM.presence({name:PAD.name,look:PAD.look});padRender();
   const wl=()=>{try{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').catch(()=>{});}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden){wl();ROOM.retry();}});addEventListener('click',wl,{once:true});return true;}
-function padRecv(d){const o=PAD.state;PAD.state=d;PAD.at=Date.now();if(d&&d.k==='game'){const k=d.seq+'|'+(d.ask?d.ask.t:'')+(d.ph==='reparto');if(PAD.key!==k){PAD.key=k;PAD.pick=null;PAD.sent=null;if((d.ask&&!d.ask.lock)||d.ph==='reparto'||d.ph==='dia'){try{navigator.vibrate&&navigator.vibrate([60,60,60]);}catch(e){}beep();}}
-    if(PAD.sent&&Date.now()-PAD.sent>2500)PAD.sent=null;if(d.ask&&d.ask.lock)PAD.sent=null;if(o&&o.id!==d.id){PAD.see=false;PAD.gh=false;}}else PAD.key=null;padRender();}
+/* recibe el estado, venga de la tele o de esta misma pantalla (modo solo): al cambiar de pregunta se limpia lo pendiente */
+function padTake(d){const o=PAD.state;PAD.state=d;PAD.at=Date.now();if(d&&d.k==='game'){const k=d.seq+'|'+(d.ask?d.ask.t:'')+(d.ph==='reparto');if(PAD.key!==k){PAD.key=k;PAD.pick=null;PAD.sent=null;if((d.ask&&!d.ask.lock)||d.ph==='reparto'||d.ph==='dia'){try{navigator.vibrate&&navigator.vibrate([60,60,60]);}catch(e){}beep();}}
+    if(PAD.sent&&Date.now()-PAD.sent>2500)PAD.sent=null;if(d.ask&&d.ask.lock)PAD.sent=null;if(o&&o.id!==d.id){PAD.see=false;PAD.gh=false;}}else PAD.key=null;}
+function padRecv(d){padTake(d);padRender();}
 function padSend(c){if(PAD.state&&PAD.state.k==='game')c.q=PAD.state.seq;if(PAD.local){onCmd('local',c);return;}ROOM.emit('cmd',c);try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 function padAct(a,t){const S=PAD.state;switch(a){
     case 'p_join':{const n=($('#pname')||{}).value;const v=String(n||'').trim().slice(0,14);if(!v){toast('Escribe tu nombre');return;}PAD.name=v;PAD.edit=false;PAD.out=false;try{localStorage.setItem('lobos-nombre',v);}catch(e){}ROOM.presence({name:v,look:PAD.look});break;}
@@ -13,7 +15,7 @@ function padAct(a,t){const S=PAD.state;switch(a){
     case 'p_edit':PAD.edit=true;break;
     case 'p_sel':if(S.ask&&!S.ask.lock){S.ask.sel=+t.dataset.t;padSend({a:'sel',t:+t.dataset.t});}break;
     case 'p_save':if(S.ask&&S.ask.save&&!S.ask.lock){S.ask.save.on=!S.ask.save.on;padSend({a:'save'});}break;
-    case 'p_lock':PAD.sent=Date.now();padSend({a:'lock',t:S.ask.sel});setTimeout(padRender,2700);break;
+    case 'p_lock':if(PAD.sent)break;{const n=PAD.sent=Date.now();padSend({a:'lock',t:S.ask.sel});setTimeout(()=>{if(PAD.sent===n){PAD.sent=null;PAD.local&&G?render():padRender();}},2700);}break;
     case 'p_ok':S.ok=!S.ok;padSend({a:'ok'});break;
     case 'p_tk':PAD.pick=PAD.pick===+t.dataset.t?null:+t.dataset.t;break;
     case 'p_say':padSend({a:'say',k:t.dataset.k,t:PAD.pick});PAD.pick=null;if(!PAD.local)toast('📺 Dicho en la plaza',1200);break;
