@@ -14,3 +14,7 @@ f $K/cinematic-hits/cinematic-drum-big.wav 0 3 loudnorm=I=-20 tambor
 f $K/booms-and-bass/bass-rumble-long.wav 0 5 loudnorm=I=-20 rumor
 f $K/cinematic-hits/cinematic-metal-big.wav 0 3 loudnorm=I=-20 metal
 f $K/time/time-clock.wav 0 3 loudnorm=I=-24 reloj
+f $M/animals/crows.mp3 28 5 "loudnorm=I=-22,afade=t=in:d=0.3,afade=t=out:st=3.5:d=1.5" cuervos
+f $M/rain/thunder.mp3 0.6 6.5 "loudnorm=I=-18,afade=t=out:st=4.5:d=2" trueno
+f $M/things/bubbles.mp3 0 5 "loudnorm=I=-24,afade=t=out:st=3.5:d=1.5" caldero
+f $M/nature/howling-wind.mp3 5 22 loudnorm=I=-30 l_viento

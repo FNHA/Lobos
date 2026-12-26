@@ -3,7 +3,10 @@
 Juego de roles secretos para 4 a 12: la tele es la plaza y narra, y cada móvil guarda la carta de su dueño.
 
 - **Todos tocan a la vez.** De noche cada móvil pregunta algo, también a los aldeanos, para que nadie delate su papel.
-- **Personajes:** lobo, aldeano, vidente, curandera, cazador, bruja, bufón y flechazo (dos enamorados).
+- **Personajes:** lobo, lobo alfa, aldeano, vidente, curandera, vigía, cazador, bruja, alcalde, gemelos y bufón, más el flechazo (dos enamorados).
+- **Barajas** clásica, completa, caos o a mi gusto. Opcionales: sucesos diarios y última defensa.
+- **Anfitrión 👑:** el primer móvil maneja la tele desde el sofá.
+- **Cuaderno de notas** privado en cada móvil.
 - **Bots** de tres niveles que acusan, mienten y votan solo con lo que saben.
 - Pausa, reconexión, recarga de la tele sin perder la partida, copia sin conexión y resumen final de lo que pasó de verdad.
 
@@ -14,7 +17,7 @@ Juego de roles secretos para 4 a 12: la tele es la plaza y narra, y cada móvil 
 | `src/juego/tele.js` | Menú, plaza, narración y anfitrión de los móviles. |
 | `src/juego/movil.js` | Pantallas del móvil. |
 | `src/juego/escena.js`, `figuras.js` | Dibujo de la aldea y de los vecinos. |
-| `src/juego/audio.js`, `frases.json` | Sonido y frases del narrador (`herramientas/voz.py` las graba). |
+| `src/juego/audio.js`, `frases.json` | Sonido y frases del narrador (`herramientas/voz.py` las graba). La música la compone `herramientas/musica.py` con muestras CC0. |
 | `src/core/` | Conexión, QR y copia sin conexión, de la plantilla común. |
 
 ## Compilar y probar
@@ -26,4 +29,6 @@ node moviles.mjs   # tele y 5 móviles (URL=https://... para probar en directo)
 node sinred.mjs    # copia sin conexión
 node capturas.mjs  # imágenes para revisar
 ```
+En la tele, `?diag` enseña los fotogramas por segundo.
+
 Publicar: **Settings → Pages**, rama `main`, carpeta `/docs`.
