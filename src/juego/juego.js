@@ -1,5 +1,6 @@
 /* ===== LOBOS Y ALDEANOS ===== Datos del juego. La lógica está en reglas.js; la tele, en tele.js; el móvil, en movil.js. */
 const GAME={id:'lobos',title:'Lobos y Aldeanos',sub:'Alguien en esta plaza está mintiendo.',
+  ideas:['Más personajes','Más sucesos','Rondas más cortas','Más tiempo para hablar','Bots más listos'],
   rules:[
     '<b>La idea:</b> cada uno recibe en su móvil un personaje secreto. Unos pocos son lobos y se conocen entre ellos. Los demás son vecinos y no saben quién es quién.',
     '<b>Noche:</b> los lobos eligen víctima y los personajes con poder actúan. Todos los móviles preguntan algo a la vez, para que nadie delate su papel por tocar la pantalla. Con lo que contestan los vecinos sale el «rumor del pueblo».',

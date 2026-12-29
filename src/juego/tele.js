@@ -218,6 +218,7 @@ function onCmd(pid,c){if(!c)return;if(c.a==='host'){if(pid===hostPid())hostCmd(c
   if(c.a==='claim'&&i<0){const q=G.players[+c.i];if(q&&!q.ai&&away(q.pid)){delete LOB[q.pid];if(UI.host===q.pid)setHost(pid);q.pid=pid;toast(`📱 ${esc(q.name)} ha vuelto a entrar`);changed();}return;}
   if(i<0)return;
   if(c.a==='emo'){showEmo(i,c.e);return;}
+  if(c.a==='idea'){if(G.phase==='over')IDEAS.recibe(GAME.title,c.t,G.players[i].name,G.id);return;}
   if(G.phase!=='play'||G.left!=null)return;if(c.q!==G.seq)return pushState();
   if(c.a==='ok'&&(G.ph==='reparto'||(G.ph==='dia'||G.ph==='defensa'&&i===G.trial)&&G.players[i].alive)){G.ready[i]=G.ph==='dia'?!G.ready[i]:true;ch=true;}
   else if(c.a==='sel')ch=doSel(G,i,c.t);
@@ -231,5 +232,8 @@ function hostInit(){if(!WEB)return;const r=netRoom();const st=()=>{const e=$('#q
 const EMOS=['😂','😮','😡','👏','🤔','🐺','😇','🤫'];
 function showEmo(i,e){if(!EMOS.includes(e))return;const S=spots(G.players.length)[i],d=document.createElement('div');d.className='emo';d.style.left=S.x+'px';d.style.top=(S.y-150)+'px';d.textContent=e;$('#fx').appendChild(d);setTimeout(()=>d.remove(),2600);}
 /* ---------- arranque ---------- */
-function boot(){window.__PADSTATE=()=>PAD.state;window.__SND0=BUF;if(padInit())return;menuInit();UI.modal='menu';hostInit();render();if(!window.__noesc)escInit();
+/* ideas de los jugadores al acabar: ver src/core/ideas.js */
+function ideasInit(){if(PAD.on)IDEAS.movil({juego:GAME.title,fin:()=>PAD.state&&PAD.state.k==='game'&&PAD.state.over&&(PAD.state.id||1),envia:t=>padSend({a:'idea',t}),rapidas:GAME.ideas});
+  else IDEAS.tele({juego:GAME.title,fin:()=>G&&G.phase==='over'&&G.id,salir:'[data-act="again"],[data-act="exit"],[data-act="menu"]',vuelve:b=>`[data-act="${b.dataset.act}"]`,moviles:()=>NET.phones,rapidas:GAME.ideas});}
+function boot(){window.__PADSTATE=()=>PAD.state;window.__SND0=BUF;if(padInit()){ideasInit();return;}menuInit();ideasInit();UI.modal='menu';hostInit();render();if(!window.__noesc)escInit();
   window.__G=()=>G;window.__UI=UI;window.__ESC=ESC;window.__JOIN=()=>joinURL();window.__R={newState,stepRules,advance,ask,doSel,doLock,doSave,doSay,knows,deckOf,deckAuto,deckErr,deckWolves,live,wolves,isWolf,EVENTS,ROLES,pickEvent,startVote,endVote,snapshot,resume,setG:g=>{G=g;UI.modal=null;UI.seq=null;},changed,render,COLORS,BOTNAMES,pause,addTime,kill,dawn,startNight,setPh,onCmd};}

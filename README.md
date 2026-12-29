@@ -32,3 +32,6 @@ node capturas.mjs  # imágenes para revisar
 En la tele, `?diag` enseña los fotogramas por segundo.
 
 Publicar: **Settings → Pages**, rama `main`, carpeta `/docs`.
+
+## Ideas de los jugadores
+Al salir de la pantalla final, la tele pregunta si alguien tiene una idea para mejorar el juego; se puede saltar. Los móviles la mandan escrita. Se guardan en el navegador de la tele, con las de los demás juegos, y se leen en la página de inicio (botón 💡). El archivo `ideas.js` es el mismo en todos.

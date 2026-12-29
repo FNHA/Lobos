@@ -9,7 +9,7 @@ import os, re, json, hashlib, shutil, base64
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
-ORDER = ['core/qr.js', 'core/util.js', 'juego/juego.js', 'core/net.js', 'juego/reglas.js', 'juego/figuras.js', 'juego/escena.js', 'juego/audio.js', 'juego/tele.js', 'juego/movil.js', 'core/web.js']
+ORDER = ['core/qr.js', 'core/util.js', 'core/ideas.js', 'juego/juego.js', 'core/net.js', 'juego/reglas.js', 'juego/figuras.js', 'juego/escena.js', 'juego/audio.js', 'juego/tele.js', 'juego/movil.js', 'core/web.js']
 
 def main():
     # sonidos: dentro del archivo en dist/ y sueltos, con su huella en el nombre, en docs/a/

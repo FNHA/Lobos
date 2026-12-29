@@ -28,6 +28,7 @@ function offHTML(){
   try{if(sessionStorage.getItem(GAME.id+'-autocont')==='1'){sessionStorage.removeItem(GAME.id+'-autocont');if(!/^#j=/.test(location.hash))setTimeout(()=>{const s=hasSave();if(s){resume(s);toast('✅ Juego actualizado: la partida sigue');}},400);}}catch(e){}
   let want=null,tries=0;
   const calm=()=>{
+    if(IDEAS.abierta)return false;
     if(PAD.on){const S=PAD.state;return !(S&&S.k==='game'&&S.ask&&!S.ask.lock)&&!(document.activeElement&&document.activeElement.tagName==='INPUT');}
     if(!G)return !(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName));
     if(G.phase==='over')return true;
